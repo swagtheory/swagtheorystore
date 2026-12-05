@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWAG THEORY | Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 6%;border-bottom:1px solid #333;display:flex;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:2px}
+.tag{color:#888;font-size:11px}
+main{padding:40px 6%;max-width:1100px;margin:auto}
+h1{font-size:36px;margin-bottom:8px}
+.sub{color:#888;margin-bottom:35px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat,.section{border:1px solid #333;padding:22px;background:#111}
+.stat small{color:#888}
+.stat h2{font-size:27px;margin-top:15px}
+.section{margin-top:25px}
+.section h2{font-size:17px;margin-bottom:15px}
+.item{padding:16px 0;border-top:1px solid #333;color:#aaa;font-size:13px}
+.item strong{color:white}
+.notice{color:#888;font-size:12px;line-height:1.7;margin-top:20px}
+a{color:white}
+@media(max-width:600px){.stats{grid-template-columns:1fr}main{padding:30px 5%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SWAG THEORY.</div>
+<div class="tag">STORE MANAGEMENT</div>
+</header>
+<main>
+<h1>ADMIN DASHBOARD</h1>
+<p class="sub">Manage your store from one place.</p>
+
+<div class="stats">
+<div class="stat"><small>TOTAL ORDERS</small><h2>—</h2></div>
+<div class="stat"><small>PRODUCTS</small><h2>—</h2></div>
+<div class="stat"><small>SALES</small><h2>₦—</h2></div>
+</div>
+
+<div class="section">
+<h2>PRODUCT MANAGEMENT</h2>
+<div class="item"><strong>Products</strong><br>Manage names, prices, sizes and stock.</div>
+<div class="item"><strong>Collections</strong><br>Organise New Arrivals, T-shirts and Drop 001.</div>
+<div class="item"><strong>Product images</strong><br>Manage your shirt mockup pictures.</div>
+</div>
+
+<div class="section">
+<h2>ORDER MANAGEMENT</h2>
+<div class="item"><strong>Customer orders</strong><br>View orders and customer delivery details.</div>
+<div class="item"><strong>Order status</strong><br>Update orders as they are processed.</div>
+</div>
+
+<p class="notice">ADMIN PREVIEW — Login protection, live product management, order records and sales figures will be connected through the secure server before launch. This page is not yet a working or protected admin system.</p>
+</main>
+</body>
+</html>
