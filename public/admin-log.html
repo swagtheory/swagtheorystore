@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWAG THEORY | Admin Login</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.login{
+ width:100%;
+ max-width:400px;
+ border:1px solid #333;
+ padding:40px 30px;
+ background:#101010;
+}
+.logo{
+ font-size:22px;
+ font-weight:900;
+ letter-spacing:3px;
+ text-align:center;
+ margin-bottom:45px;
+}
+.logo span{color:#888}
+h1{
+ font-size:25px;
+ text-align:center;
+ margin-bottom:10px;
+}
+.subtitle{
+ color:#888;
+ text-align:center;
+ font-size:12px;
+ margin-bottom:35px;
+}
+label{
+ display:block;
+ font-size:11px;
+ letter-spacing:1px;
+ margin:20px 0 9px;
+ color:#aaa;
+}
+input{
+ width:100%;
+ padding:15px;
+ background:#080808;
+ border:1px solid #444;
+ color:white;
+ outline:none;
+}
+input:focus{border-color:white}
+button{
+ width:100%;
+ padding:16px;
+ margin-top:28px;
+ background:white;
+ color:black;
+ border:0;
+ font-weight:bold;
+ letter-spacing:2px;
+ cursor:pointer;
+}
+button:disabled{opacity:.6}
+#message{
+ color:#ff7777;
+ font-size:12px;
+ margin-top:18px;
+ text-align:center;
+}
+.back{
+ display:block;
+ text-align:center;
+ color:#888;
+ font-size:11px;
+ margin-top:30px;
+ text-decoration:none;
+}
+</style>
+</head>
+<body>
+<div class="login">
+ <div class="logo">SWAG <span>THEORY.</span></div>
+ <h1>ADMIN LOGIN</h1>
+ <p class="subtitle">PRIVATE STORE MANAGEMENT</p>
+
+ <form id="loginForm">
+  <label for="username">USERNAME</label>
+  <input id="username" name="username" required autocomplete="username">
+
+  <label for="password">PASSWORD</label>
+  <input id="password" name="password" type="password" required autocomplete="current-password">
+
+  <button id="submitButton" type="submit">SIGN IN</button>
+  <p id="message" role="alert"></p>
+ </form>
+
+ <a class="back" href="/">← BACK TO STORE</a>
+</div>
+
+<script>
+const form=document.getElementById("loginForm");
+const message=document.getElementById("message");
+const button=document.getElementById("submitButton");
+
+form.addEventListener("submit",async function(e){
+ e.preventDefault();
+ message.textContent="";
+ button.disabled=true;
+ button.textContent="SIGNING IN...";
+
+ try{
+  const response=await fetch("/api/admin/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    username:document.getElementById("username").value,
+    password:document.getElementById("password").value
+   })
+  });
+
+  const result=await response.json();
+
+  if(!response.ok) throw new Error(result.error||"Login failed.");
+
+  window.location.href="/admin";
+ }catch(error){
+  message.textContent=error.message==="Failed to fetch"
+   ?"Unable to connect. Please try again."
+   :error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="SIGN IN";
+ }
+});
+</script>
+</body>
+</html>
