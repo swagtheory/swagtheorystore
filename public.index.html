@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWAG THEORY — Official Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{height:75px;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#090909;z-index:5}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:12px;text-transform:uppercase}
+nav a:hover{color:white}
+button{cursor:pointer;border:0}
+.cart-button{background:white;color:black;padding:12px 17px;font-weight:bold}
+.hero{padding:100px 7% 90px;border-bottom:1px solid #292929}
+.eyebrow{font-size:11px;letter-spacing:4px;color:#999}
+.hero h1{font-size:clamp(55px,12vw,140px);line-height:.85;letter-spacing:-8px;margin:30px 0}
+.hero p{color:#aaa;max-width:400px;line-height:1.7}
+.primary{display:inline-block;margin-top:28px;background:white;color:black;padding:16px 25px;text-decoration:none;font-size:11px;font-weight:bold;letter-spacing:2px}
+.section{padding:65px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.section-head h2{font-size:30px;letter-spacing:-1px}
+.section-head span{font-size:11px;color:#888}
+.collection-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.collection{border:1px solid #333;padding:25px 15px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:white}
+.collection strong{font-size:17px}
+.collection small{color:#888}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product-card{min-width:0}
+.product-image{background:#171717;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.shirt{width:65%;height:75%;background:#eee;clip-path:polygon(28% 0,42% 8%,58% 8%,72% 0,100% 20%,85% 43%,75% 35%,75% 100%,25% 100%,25% 35%,15% 43%,0 20%);position:relative;display:flex;align-items:center;justify-content:center;color:#111}
+.shirt.red{background:#a51f25}
+.shirt.black{background:#171717;color:white}
+.shirt span{font-size:clamp(9px,1.5vw,15px);font-weight:900;text-align:center;letter-spacing:1px;transform:rotate(-5deg)}
+.product-info{padding:15px 0}
+.product-info h3{font-size:14px;letter-spacing:1px}
+.product-info p{color:#999;font-size:12px;margin-top:8px}
+.product-info button{margin-top:13px;background:white;color:black;padding:12px 15px;font-size:10px;font-weight:bold}
+footer{border-top:1px solid #292929;padding:40px 7%;color:#888;font-size:11px;line-height:2}
+footer strong{color:white;letter-spacing:2px}
+#cart{position:fixed;inset:0;background:#000b;z-index:10;display:none;justify-content:flex-end}
+.panel{background:#111;width:min(430px,100%);height:100%;padding:25px;overflow:auto}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.close{background:none;color:white;font-size:25px}
+.cart-item{padding:15px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;gap:15px}
+.cart-item button{background:none;color:#aaa;text-decoration:underline}
+.total{display:flex;justify-content:space-between;padding:25px 0;font-weight:bold}
+.checkout{width:100%;padding:17px;background:white;color:black;font-weight:bold;margin-top:10px}
+#checkout{display:none;position:fixed;inset:0;background:#000d;z-index:12;overflow:auto;padding:20px}
+.checkout-box{background:#111;max-width:500px;margin:30px auto;padding:25px}
+.checkout-box input,.checkout-box select{width:100%;padding:14px;margin:8px 0 15px;background:#202020;color:white;border:1px solid #444}
+.checkout-box label{font-size:12px;color:#aaa}
+.pay-choice{display:block;padding:15px;border:1px solid #444;margin:10px 0}
+.pay-choice input{width:auto;margin-right:10px}
+.notice{font-size:11px;color:#999;line-height:1.6;margin-top:15px}
+@media(max-width:650px){
+nav{gap:12px}nav a{font-size:9px}
+header{padding:0 4%}.logo{font-size:17px}
+.hero{padding:85px 6%}.hero h1{letter-spacing:-4px}
+.section{padding:45px 5%}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}
+.collection-list{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SWAG THEORY.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#collections">Collections</a>
+<a href="#shop">Shop</a>
+</nav>
+<button class="cart-button" onclick="openCart()">BAG (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero" id="home">
+<div class="eyebrow">INDEPENDENT STREETWEAR · DROP 001</div>
+<h1>SWAG<br>THEORY.</h1>
+<p>Not made to fit in. A different perspective on everyday streetwear.</p>
+<a class="primary" href="#shop">EXPLORE THE DROP ↗</a>
+</section>
+
+<section class="section" id="collections">
+<div class="section-head"><h2>COLLECTIONS</h2><span>01 — 04</span></div>
+<div class="collection-list">
+<a class="collection" href="#shop"><strong>NEW ARRIVALS</strong><small>Fresh from the drop ↗</small></a>
+<a class="collection" href="#shop"><strong>T-SHIRTS</strong><small>Everyday essentials ↗</small></a>
+<a class="collection" href="#shop"><strong>BEST SELLERS</strong><small>Most wanted ↗</small></a>
+<a class="collection" href="#shop"><strong>DROP 001</strong><small>The first chapter ↗</small></a>
+</div>
+</section>
+
+<section class="section" id="shop">
+<div class="section-head"><h2>THE DROP</h2><span>DROP 001 / SHOP ALL</span></div>
+<div class="products" id="products"></div>
+</section>
+
+<footer>
+<strong>SWAG THEORY.</strong><br>
+Independent streetwear. Made to stand out.<br>
+<a href="mailto:hello@swagtheory.com" style="color:#aaa">Contact</a> · About · Delivery & Returns<br><br>
+© 2026 SWAG THEORY. ALL RIGHTS RESERVED.
+</footer>
+
+<div id="cart">
+<div class="panel">
+<div class="panel-head"><h2>YOUR BAG</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cart-items"></div>
+<div class="total"><span>SUBTOTAL</span><span id="total">₦0</span></div>
+<button class="checkout" onclick="openCheckout()">PROCEED TO CHECKOUT</button>
+<p class="notice">Delivery fees are calculated separately.</p>
+</div>
+</div>
+
+<div id="checkout">
+<div class="checkout-box">
+<div class="panel-head"><h2>CHECKOUT</h2><button class="close" onclick="closeCheckout()">×</button></div>
+<form id="order-form">
+<label>FULL NAME</label><input id="customer" required placeholder="Your name">
+<label>EMAIL ADDRESS</label><input id="email" type="email" required placeholder="Your email">
+<label>PHONE NUMBER</label><input id="phone" required placeholder="Your phone number">
+<label>DELIVERY ADDRESS</label><input id="address" required placeholder="Full delivery address">
+<label>ORDER METHOD</label>
+<label class="pay-choice"><input type="radio" name="method" value="online" checked> Online payment</label>
+<label class="pay-choice"><input type="radio" name="method" value="whatsapp"> Order through WhatsApp</label>
+<button class="checkout" type="submit">CONTINUE</button>
+</form>
+<p class="notice">Online payment will be connected securely before launch. WhatsApp ordering can be used once the store number is added.</p>
+</div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"HUSS HUSS HUSS",price:18000,colour:"White",shirt:"",label:"HUSS HUSS"},
+{id:2,name:"HUSS HUSS HUSS",price:18000,colour:"Red",shirt:"red",label:"HUSS HUSS"},
+{id:3,name:"SWAG THEORY CORE",price:16000,colour:"Black",shirt:"black",label:"SWAG THEORY"}
+];
+
+let cart=JSON.parse(localStorage.getItem("swagCart")||"[]");
+
+function money(n){return "₦"+n.toLocaleString("en-NG")}
+
+function renderProducts(){
+document.getElementById("products").innerHTML=products.map(p=>`
+<div class="product-card">
+<div class="product-image"><div class="shirt ${p.shirt}"><span>${p.label}</span></div></div>
+<div class="product-info">
+<h3>${p.name}</h3>
+<p>${p.colour} · ${money(p.price)}</p>
+<button onclick="addToCart(${p.id})">ADD TO BAG +</button>
+</div></div>`).join("");
+}
+
+function saveCart(){
+localStorage.setItem("swagCart",JSON.stringify(cart));
+document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.qty,0);
+renderCart();
+}
+
+function addToCart(id){
+let item=cart.find(p=>p.id===id);
+if(item)item.qty++;
+else cart.push({...products.find(p=>p.id===id),qty:1});
+saveCart();
+openCart();
+}
+
+function renderCart(){
+document.getElementById("cart-items").innerHTML=cart.length?cart.map(p=>`
+<div class="cart-item">
+<div><strong>${p.name}</strong><p>${p.colour} · ${money(p.price)}</p>
+<p>Quantity: ${p.qty}</p></div>
+<div><strong>${money(p.price*p.qty)}</strong><br>
+<button onclick="removeItem(${p.id})">Remove</button>
+<button onclick="changeQty(${p.id},1)">+</button>
+<button onclick="changeQty(${p.id},-1)">−</button></div>
+</div>`).join(""):"Your bag is empty.";
+document.getElementById("total").textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+}
+
+function removeItem(id){cart=cart.filter(p=>p.id!==id);saveCart()}
+function changeQty(id,n){let p=cart.find(p=>p.id===id);if(p){p.qty+=n;if(p.qty<=0)removeItem(id);else saveCart()}}
+function openCart(){document.getElementById("cart").style.display="flex"}
+function closeCart(){document.getElementById("cart").style.display="none"}
+function openCheckout(){if(!cart.length){alert("Your bag is empty.");return}closeCart();document.getElementById("checkout").style.display="block"}
+function closeCheckout(){document.getElementById("checkout").style.display="none"}
+
+document.getElementById("order-form").addEventListener("submit",function(e){
+e.preventDefault();
+let method=document.querySelector('input[name="method"]:checked').value;
+let details={
+name:document.getElementById("customer").value,
+email:document.getElementById("email").value,
+phone:document.getElementById("phone").value,
+address:document.getElementById("address").value
+};
+let summary=cart.map(p=>`${p.name} (${p.colour}) x${p.qty} — ${money(p.price*p.qty)}`).join("\n");
+let message=`SWAG THEORY ORDER\nName: ${details.name}\nEmail: ${details.email}\nPhone: ${details.phone}\nAddress: ${details.address}\n\n${summary}\nTOTAL: ${money(cart.reduce((s,p)=>s+p.price*p.qty,0))}`;
+if(method==="whatsapp"){
+let number="YOUR_WHATSAPP_NUMBER";
+if(number==="YOUR_WHATSAPP_NUMBER"){alert("WhatsApp ordering will be activated when we add the store number.");return}
+window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank");
+}else{
+alert("Online payment is not connected yet. We'll connect secure payment before launch.");
+return;
+}
+});
+renderProducts();
+saveCart();
+</script>
+</body>
+</html>
